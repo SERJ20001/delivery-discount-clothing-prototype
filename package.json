@@ -1,0 +1,15 @@
+{
+  "name": "delivery-discount-v4",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node source/build-rubles.mjs",
+    "test": "node qa/check.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

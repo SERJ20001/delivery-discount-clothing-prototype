@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Скидка на доставку · Одежда · PRO</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="entry-screen.css">
+<script src="entry-screen.js" defer></script>
+<script src="discount-model.js" defer></script>
+<script src="catalog.js" defer></script>
+<script src="motion.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div id="loading" role="status"><p id="loading-copy">Загружаем прототип…</p><button id="retry" hidden>Повторить</button></div>
+<div id="stage"><main id="app" hidden inert>
+{{ENTRY_SCREEN}}
+<div id="screen" hidden>
+<div class="scroll" id="scroll"><section class="hero">
+<div class="hero-background"></div>
+<div class="art-viewport" aria-hidden="true"><div class="art">
+<img class="art-shadow-main" src="assets/current/2c656.svg" alt="">
+<img class="art-shadow-plant-large" src="assets/current/dc2fe.svg" alt="">
+<img class="art-shadow-plant-small" src="assets/current/171be.svg" alt="">
+<img class="van" src="assets/current/cb77b.png" alt="">
+<img class="plant" src="assets/current/1adf4.png" alt="">
+<img class="bag" src="assets/current/c4cf7.png" alt="">
+<img class="promo-badge" src="assets/current/promo-badge.png" alt="">
+</div></div>
+<div class="statusbar" aria-hidden="true"><img class="status-content" src="assets/current/16c6d.svg" alt=""></div>
+<button class="back" aria-label="Назад"><img src="assets/current/f178c.svg" alt=""></button>
+<div class="hero-copy"><h1>Скидка<br>на доставку</h1><p>Чтобы сделать товары<br>привлекательнее</p></div>
+<div class="metrics"><div class="metric"><strong>x2,5</strong><span>Растет скорость<br>продажи</span></div><div class="metric" id="buyers-metric"><strong>x3</strong><span>Растёт количество<br>покупателей</span></div><button id="future-toggle" class="metric future-toggle" aria-haspopup="dialog" hidden><img id="future-switch" src="assets/current/81750.svg" alt=""><span>Включать для новых объявлений →</span></button></div>
+
+</section>
+<nav class="tabs" aria-label="Товары"><button class="tab active" data-tab="eligible"><span>Подходят</span><small id="eligible-count"></small></button><button class="tab" data-tab="discounted"><span>Со скидкой</span><small id="discounted-count"></small></button><button class="sort-mode" aria-label="Изменить группировку товаров" hidden><img class="sort-category" src="assets/current/86600.svg" alt=""><img class="sort-price" src="assets/current/c1f05.svg" alt=""></button></nav>
+<section id="catalog" class="catalog" aria-label="Список товаров"></section></div>
+<header class="catalog-header" id="catalog-header" hidden><div class="compact-status"><img src="assets/current/35e2b.svg" alt=""></div><div class="compact-title"><button class="back" aria-label="Назад к спецпредложениям"><img src="assets/current/f178c.svg" alt=""></button><strong>Скидка на доставку</strong><button class="sort-mode" aria-label="Изменить группировку товаров" hidden><img class="sort-category" src="assets/current/7a27a.svg" alt=""><img class="sort-price" src="assets/current/c1f05.svg" alt=""></button></div><span id="sorting-feedback" role="status" hidden></span><nav class="category-nav" id="category-nav" aria-label="Категории товаров"></nav></header>
+<aside id="sort-hint" hidden><p>Нажмите, чтобы сортировать<br>по категории или цене →</p><button class="hint-sort" aria-label="Переключить группировку"><img src="assets/current/7a27a.svg" alt=""></button><button id="dismiss-hint">Понятно</button></aside>
+<section class="selection">
+<button class="count-pill" id="select-all" aria-pressed="false"><span class="count-check" aria-hidden="true"><img src="assets/current/54616.svg" alt=""></span><span id="selection-count"></span></button>
+<div class="discount-groups" id="discount-groups" role="group" aria-label="Группы выбранных товаров" hidden></div>
+<div class="calculator">
+<button id="recommendation-info" hidden>Нейросеть рекомендует <img src="assets/current/f84ba.svg" alt=""></button>
+<div class="calculator-controls">
+<div class="options" id="options"></div>
+<button class="primary" id="apply">Применить</button>
+</div><div class="home"><span></span></div>
+</div></section></div>
+<section id="info-overlay" class="info-overlay" hidden>
+<button class="cancel-area" aria-label="Закрыть шторку" tabindex="-1"></button>
+<div class="info-sheet" role="dialog" aria-modal="true" aria-labelledby="info-title" tabindex="-1">
+<div class="sheet-handle"></div><button id="close-info" aria-label="Закрыть"><img src="assets/current/228b7.svg" alt=""></button>
+<div class="info-body"><h2 id="info-title"></h2>
+<div id="future-details">
+<div class="info-points">
+<p><img src="assets/current/44895.png" alt="">Нейросеть изучит похожие товары и оценит шансы на продажу</p>
+<p><img src="assets/current/d4af4.png" alt="">Установит оптимальную скидку на доставку в новых объявлениях</p>
+<p><img src="assets/current/385c1.png" alt="">Скидку можно изменить до и после публикации</p>
+</div>
+<h3>Цена товара</h3><div id="future-bands" role="group" aria-label="Цена товара"></div>
+<h3>Примерная скидка</h3><div class="estimate" aria-live="polite"><strong><img src="assets/current/76565.svg" alt="Примерно"><span id="estimate-value"></span></strong><p>Скидку можно изменить до и после публикации</p></div>
+<p class="future-terms">Опция действует для товаров от 300 ₽ при заказе в пункт выдачи или постамат партнёра Авито. Нажимая «Включить для новых объявлений», вы подключаете опцию и соглашаетесь с условиями.</p>
+</div>
+<div id="recommendation-details" class="info-points" hidden>
+<p><img src="assets/current/44895.png" alt="">Нейросеть изучила похожие товары и оценила шансы на продажу</p>
+<p><img src="assets/current/d4af4.png" alt="">Посчитала оптимальную скидку на доставку для каждого товара</p>
+<p><img src="assets/current/3d0bd.png" alt="">Если выбрать несколько объявлений, покажем диапазон скидок</p>
+</div></div><div class="info-actions"><button class="primary" id="info-action"></button><div class="home"><span></span></div></div></div></section>
+<section id="editor" class="editor" role="dialog" aria-modal="true" aria-label="Настройка скидки" hidden>
+<button id="cancel-area" class="cancel-area" aria-label="Отменить изменение"></button>
+<div class="editor-stack">
+<div class="editor-product" id="editor-product"></div>
+<div class="editor-controls">
+<div id="bulk-notice" class="bulk-notice" hidden></div>
+<div id="limit-tooltip" class="limit-tooltip" role="tooltip" aria-live="polite" hidden></div>
+<div class="editor-panel">
+<div class="editor-options options" id="editor-options"></div>
+<button id="done" class="primary">Применить скидку</button>
+<button id="cancel-edit" class="primary secondary">Не применять</button>
+<button id="remove-discount" class="primary secondary" hidden>Удалить скидку</button>
+</div><div id="keyboard" class="keyboard"></div></div></div>
+</section>
+<div class="toast" id="toast" hidden><span id="toast-message" role="status"></span><button id="dismiss-toast" aria-label="Закрыть уведомление"><img src="assets/current/3c5f8.svg" alt=""></button></div>
+</main></div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "versions": {
+    "entry-screen.css": "be96fa2e6412",
+    "entry-screen.js": "b9bced623dcf",
+    "style.css": "0ab71d00568a",
+    "discount-model.js": "f939c2743eb1",
+    "catalog.js": "6365c9c77ec2",
+    "motion.js": "532dda26f18f",
+    "app.js": "bef3923e81b6"
+  },
+  "revision": "4bf89f9c6e0328398b447742bccf5a346d716814a56cf9077fa95b8cd1938423"
+}

@@ -1,0 +1,5 @@
+node_modules/
+review/
+exports/
+.DS_Store
+__pycache__/
