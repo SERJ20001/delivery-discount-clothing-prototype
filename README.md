@@ -6,6 +6,6 @@
 
 Открыть exports/delivery-discount-rubles.html без сети. Сборка: npm run build (Node.js 22+). Проверка: npm test (Playwright и Chrome).
 
-Обновление 26 ноября 2026: перенесены тексты, шапка, шторки и редакторы из [Figma](https://www.figma.com/design/OaolVHaabrE8Nv9upVA0wD/?node-id=3625-131255). Кнопка «Не сохранять» отменяет черновик, «Сохранить» применяет скидку.
+Обновление 26 ноября 2026: перенесены тексты, шапка, шторки и редакторы из [Figma](https://www.figma.com/design/OaolVHaabrE8Nv9upVA0wD/?node-id=3625-131255). Кнопка «Не применять» отменяет черновик, «Применить» применяет скидку.
 
 [Опубликованный прототип](https://serj20001.github.io/delivery-discount-clothing-prototype/rubles/#delivery). Проверка обновлённых экранов: `node qa/copy-review.mjs`.

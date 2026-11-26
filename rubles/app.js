@@ -174,7 +174,7 @@ function render(animate = true) {
     $('#options').innerHTML = presetButtons(item, amount, 'data-amount') + `<button class="chip custom-option ${custom ? 'active' : ''}" id="edit" data-edit="${item.id}">${customLabel}<img src="${asset('49135.svg')}" alt=""></button>`;
   } else $('#options').innerHTML = '';
   const removing = isRemovingSelection(chosen);
-  $('#apply').textContent = removing ? 'Удалить скидку' : switchableCatalog ? 'Сохранить' : 'Применить';
+  $('#apply').textContent = removing ? 'Удалить скидку' : 'Применить';
   $('#apply').classList.toggle('secondary', removing);
   $('#apply').disabled = chosen.length === 0;
   renderCategoryNavigation();
@@ -346,7 +346,7 @@ function updateEditor() {
   const connected = item && state.applied.has(item.id);
   const included = results.filter(entry => entry.include).length;
   $('#done').disabled = included === 0;
-  $('#done').textContent = switchableCatalog ? 'Сохранить' : item ? connected ? 'Сохранить' : 'Применить скидку'
+  $('#done').textContent = switchableCatalog ? 'Применить' : item ? connected ? 'Сохранить' : 'Применить скидку'
     : stageDiscounts ? 'Готово' : included ? `Применить скидку ${included} ${recipientWord(included)}` : 'Применить скидку';
   $('#cancel-edit').hidden = connected || (!switchableCatalog && !item);
   $('#remove-discount').hidden = !connected;
@@ -703,7 +703,7 @@ function initializeFourthVariant() {
   $('.metric span').innerHTML = 'Растут шансы<br>на продажу';
   $('#buyers-metric').hidden = true;
   $('[data-tab="discounted"] span').textContent = 'Уже со скидкой';
-  $('#cancel-edit').textContent = 'Не сохранять';
+  $('#cancel-edit').textContent = 'Не применять';
   for (const button of document.querySelectorAll('.sort-mode')) {
     button.hidden = false;
     button.addEventListener('click', toggleGrouping);

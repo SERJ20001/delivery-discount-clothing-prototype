@@ -48,8 +48,8 @@ try {
   await page.locator('#info-action').click();
   const amounts = await page.locator('#catalog [data-edit]').allTextContents();
   await page.locator('#edit-bulk').click();
-  assert.equal(await page.locator('#cancel-edit').innerText(), 'Не сохранять');
-  assert.equal(await page.locator('#done').innerText(), 'Сохранить');
+  assert.equal(await page.locator('#cancel-edit').innerText(), 'Не применять');
+  assert.equal(await page.locator('#done').innerText(), 'Применить');
   const cancel = await page.locator('#cancel-edit').boundingBox();
   const save = await page.locator('#done').boundingBox();
   assert(Math.abs(cancel.y - save.y) < 1 && cancel.x < save.x);
